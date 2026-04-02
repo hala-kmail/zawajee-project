@@ -11,116 +11,141 @@ import {
   ScreenLayout,
 } from '@/base';
 import { useCSSVar } from '@/base/hooks';
+import { useLocalizedFonts } from '@/i18n/useLocalizedFonts';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 
 export default function ComponentsScreen() {
+  const { t } = useTranslation();
+  const f = useLocalizedFonts();
   const textColor = useCSSVar('--color-text');
 
   return (
     <ScreenLayout>
       <ScrollView showsVerticalScrollIndicator={false}>
         <OView className="py-6">
-          <OText className="text-3xl font-bold mb-6" style={{ color: textColor }}>
-            Component Showcase
+          <OText className="text-3xl font-bold mb-6" style={{ color: textColor, fontFamily: f.bold }}>
+            {t('componentsScreen.title')}
           </OText>
 
-          {/* Buttons */}
           <OCard variant="bordered" className="mb-6">
-            <OText className="text-xl font-semibold mb-4">Buttons</OText>
+            <OText className="text-xl font-semibold mb-4" style={{ fontFamily: f.semibold }}>
+              {t('componentsScreen.buttons')}
+            </OText>
             <OView className="gap-2">
-              <OButton variant="primary">Primary Button</OButton>
-              <OButton variant="success">Success Button</OButton>
-              <OButton variant="warning">Warning Button</OButton>
-              <OButton variant="danger">Danger Button</OButton>
-              <OButton variant="secondary">Secondary Button</OButton>
+              <OButton variant="primary">{t('componentsScreen.primaryButton')}</OButton>
+              <OButton variant="success">{t('componentsScreen.successButton')}</OButton>
+              <OButton variant="warning">{t('componentsScreen.warningButton')}</OButton>
+              <OButton variant="danger">{t('componentsScreen.dangerButton')}</OButton>
+              <OButton variant="secondary">{t('componentsScreen.secondaryButton')}</OButton>
               <OButton variant="primary" loading>
-                Loading...
+                {t('componentsScreen.loading')}
               </OButton>
               <OButton variant="primary" disabled>
-                Disabled
+                {t('componentsScreen.disabled')}
               </OButton>
             </OView>
           </OCard>
 
-          {/* Button Sizes */}
           <OCard variant="bordered" className="mb-6">
-            <OText className="text-xl font-semibold mb-4">Button Sizes</OText>
+            <OText className="text-xl font-semibold mb-4" style={{ fontFamily: f.semibold }}>
+              {t('componentsScreen.buttonSizes')}
+            </OText>
             <OView className="gap-2">
               <OButton variant="primary" size="sm">
-                Small Button
+                {t('componentsScreen.smallButton')}
               </OButton>
               <OButton variant="primary" size="md">
-                Medium Button
+                {t('componentsScreen.mediumButton')}
               </OButton>
               <OButton variant="primary" size="lg">
-                Large Button
+                {t('componentsScreen.largeButton')}
               </OButton>
             </OView>
           </OCard>
 
-          {/* Badges */}
           <OCard variant="bordered" className="mb-6">
-            <OText className="text-xl font-semibold mb-4">Badges</OText>
+            <OText className="text-xl font-semibold mb-4" style={{ fontFamily: f.semibold }}>
+              {t('componentsScreen.badges')}
+            </OText>
             <OView className="flex-row flex-wrap gap-2">
-              <OBadge variant="primary">Primary</OBadge>
-              <OBadge variant="success">Success</OBadge>
-              <OBadge variant="warning">Warning</OBadge>
-              <OBadge variant="danger">Danger</OBadge>
-              <OBadge variant="secondary">Secondary</OBadge>
+              <OBadge variant="primary">{t('componentsScreen.primary')}</OBadge>
+              <OBadge variant="success">{t('componentsScreen.success')}</OBadge>
+              <OBadge variant="warning">{t('componentsScreen.warning')}</OBadge>
+              <OBadge variant="danger">{t('componentsScreen.danger')}</OBadge>
+              <OBadge variant="secondary">{t('componentsScreen.secondary')}</OBadge>
             </OView>
           </OCard>
 
-          {/* Cards */}
           <OCard variant="bordered" className="mb-6">
-            <OText className="text-xl font-semibold mb-4">Cards</OText>
+            <OText className="text-xl font-semibold mb-4" style={{ fontFamily: f.semibold }}>
+              {t('componentsScreen.cards')}
+            </OText>
             <OCard variant="elevated" className="mb-3">
-              <OText className="font-semibold">Elevated Card</OText>
-              <OText className="text-sm text-gray-600">
-                Card with shadow elevation
+              <OText className="font-semibold" style={{ fontFamily: f.semibold }}>
+                {t('componentsScreen.elevatedCard')}
+              </OText>
+              <OText className="text-sm text-gray-600" style={{ fontFamily: f.body }}>
+                {t('componentsScreen.elevatedCardBody')}
               </OText>
             </OCard>
             <OCard variant="bordered" className="mb-3">
-              <OText className="font-semibold">Bordered Card</OText>
-              <OText className="text-sm text-gray-600">Card with border</OText>
+              <OText className="font-semibold" style={{ fontFamily: f.semibold }}>
+                {t('componentsScreen.borderedCard')}
+              </OText>
+              <OText className="text-sm text-gray-600" style={{ fontFamily: f.body }}>
+                {t('componentsScreen.borderedCardBody')}
+              </OText>
             </OCard>
             <OCard variant="flat">
-              <OText className="font-semibold">Flat Card</OText>
-              <OText className="text-sm text-gray-600">Card without styling</OText>
+              <OText className="font-semibold" style={{ fontFamily: f.semibold }}>
+                {t('componentsScreen.flatCard')}
+              </OText>
+              <OText className="text-sm text-gray-600" style={{ fontFamily: f.body }}>
+                {t('componentsScreen.flatCardBody')}
+              </OText>
             </OCard>
           </OCard>
 
-          {/* Loading States */}
           <OCard variant="bordered" className="mb-6">
-            <OText className="text-xl font-semibold mb-4">Loading States</OText>
+            <OText className="text-xl font-semibold mb-4" style={{ fontFamily: f.semibold }}>
+              {t('componentsScreen.loadingStates')}
+            </OText>
             <OView className="mb-4">
-              <OText className="text-sm mb-2">Loading Spinner:</OText>
+              <OText className="text-sm mb-2" style={{ fontFamily: f.body }}>
+                {t('componentsScreen.loadingSpinner')}
+              </OText>
               <OLoadingSpinner />
             </OView>
             <OView>
-              <OText className="text-sm mb-2">Skeletons:</OText>
+              <OText className="text-sm mb-2" style={{ fontFamily: f.body }}>
+                {t('componentsScreen.skeletons')}
+              </OText>
               <OSkeleton height={20} className="mb-2" />
               <OSkeleton height={20} width="80%" className="mb-2" />
               <OSkeleton height={20} width="60%" />
             </OView>
           </OCard>
 
-          {/* Empty State */}
           <OCard variant="bordered" className="mb-6">
-            <OText className="text-xl font-semibold mb-4">Empty State</OText>
+            <OText className="text-xl font-semibold mb-4" style={{ fontFamily: f.semibold }}>
+              {t('componentsScreen.emptyState')}
+            </OText>
             <OEmptyState
-              title="No items found"
-              message="Try creating your first item"
-              actionLabel="Create Item"
+              title={t('componentsScreen.emptyTitle')}
+              message={t('componentsScreen.emptyMessage')}
+              actionLabel={t('componentsScreen.emptyAction')}
               onAction={() => console.log('Create pressed')}
             />
           </OCard>
 
-          {/* Error State */}
           <OCard variant="bordered" className="mb-6">
-            <OText className="text-xl font-semibold mb-4">Error State</OText>
+            <OText className="text-xl font-semibold mb-4" style={{ fontFamily: f.semibold }}>
+              {t('componentsScreen.errorState')}
+            </OText>
             <OErrorState
-              message="Failed to load data"
+              message={t('componentsScreen.errorMessage')}
               onRetry={() => console.log('Retry pressed')}
             />
           </OCard>
@@ -129,4 +154,3 @@ export default function ComponentsScreen() {
     </ScreenLayout>
   );
 }
-

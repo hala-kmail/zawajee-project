@@ -13,3 +13,5 @@ export type { Spacing } from './spacing';
 export { typography } from './typography';
 export type { Typography } from './typography';
 
+export { fontFamily } from './fonts';
+

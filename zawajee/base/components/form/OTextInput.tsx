@@ -43,6 +43,10 @@ interface OTextInputProps extends Omit<TextInputProps, 'value' | 'onChangeText'>
   readonly?: boolean;
   /** Label orientation */
   orientation?: 'vertical' | 'horizontal';
+  /** Floating label on border vs. stacked title above field */
+  labelLayout?: 'floating' | 'stacked';
+  /** Optional leading icon inside the field */
+  leftIcon?: React.ComponentType<{ size?: number; color?: string }>;
   /** Additional CSS classes */
   className?: string;
   /** Container styles */
@@ -51,6 +55,12 @@ interface OTextInputProps extends Omit<TextInputProps, 'value' | 'onChangeText'>
   type?: 'text' | 'numeric';
   /** Show password visibility toggle */
   showPasswordToggle?: boolean;
+  /** Font for the text field (stacked/floating labels and error use labelFontFamily / errorFontFamily when set) */
+  fontFamily?: string;
+  /** Font for label text; falls back to fontFamily */
+  labelFontFamily?: string;
+  /** Font for validation message; falls back to fontFamily */
+  errorFontFamily?: string;
 }
 
 export const OTextInput = forwardRef<TextInput, OTextInputProps>(
@@ -61,12 +71,17 @@ export const OTextInput = forwardRef<TextInput, OTextInputProps>(
       required = false,
       readonly = false,
       orientation = 'vertical',
+      labelLayout = 'floating',
+      leftIcon: LeftIcon,
       placeholder,
       className,
       style,
       containerStyle,
       type = 'text',
       showPasswordToggle = false,
+      fontFamily: fieldFontFamily,
+      labelFontFamily,
+      errorFontFamily,
       secureTextEntry,
       returnKeyType,
       onSubmitEditing,
@@ -74,6 +89,8 @@ export const OTextInput = forwardRef<TextInput, OTextInputProps>(
     },
     ref,
   ) => {
+    const effectiveLabelFont = labelFontFamily ?? fieldFontFamily;
+    const effectiveErrorFont = errorFontFamily ?? fieldFontFamily;
     const { control } = useFormContext();
     const {
       field: { onChange, onBlur, value },
@@ -86,14 +103,29 @@ export const OTextInput = forwardRef<TextInput, OTextInputProps>(
 
     const [showPassword, setShowPassword] = useState(false);
     const placeholderColor = useCSSVar('--color-text-muted');
+    const surfaceColor = useCSSVar('--color-surface');
+    const defaultBorderColor = useCSSVar('--color-border');
+    const warningBorderColor = useCSSVar('--color-warning-600');
+    const dangerBorderColor = useCSSVar('--color-danger-600');
 
     // Determine if we should show password toggle
     const shouldShowPasswordToggle = showPasswordToggle && secureTextEntry;
     const isPasswordVisible = shouldShowPasswordToggle ? showPassword : !secureTextEntry;
 
+    const isWarning = error?.type === 'warning';
+    const inputBorderColor = error
+      ? isWarning
+        ? warningBorderColor
+        : dangerBorderColor
+      : defaultBorderColor;
+
     // Ensure minimum height for text inputs to prevent collapse
     const inputStyle: TextStyle = {
       minHeight: textInputProps.multiline ? 80 : 48,
+      borderWidth: 1,
+      borderColor: inputBorderColor,
+      ...(readonly ? {} : { backgroundColor: surfaceColor }),
+      ...(fieldFontFamily ? { fontFamily: fieldFontFamily } : {}),
       ...(style as TextStyle),
     };
 
@@ -110,30 +142,54 @@ export const OTextInput = forwardRef<TextInput, OTextInputProps>(
       textInputProps?.onBlur?.(e);
     };
 
-    // Determine if error is a warning
-    const isWarning = error?.type === 'warning';
-    const borderColor = error
-      ? isWarning
-        ? 'border-warning-600'
-        : 'border-danger-600'
-      : 'border-gray-300';
-
+    const hasLeftIcon = !!LeftIcon;
     const inputContent = (
       <OView className={`relative ${orientation === 'horizontal' ? 'flex-1' : ''}`}>
-        {label && orientation === 'vertical' && (
+        {label && orientation === 'vertical' && labelLayout === 'stacked' && (
+          <OView className="mb-2 flex-row items-center">
+            <OText
+              className="text-sm font-semibold"
+              style={effectiveLabelFont ? { fontFamily: effectiveLabelFont } : undefined}>
+              {label}
+            </OText>
+            {required && (
+              <OText
+                className="text-sm text-danger-600 ml-1"
+                style={effectiveLabelFont ? { fontFamily: effectiveLabelFont } : undefined}>
+                *
+              </OText>
+            )}
+          </OView>
+        )}
+        {label && orientation === 'vertical' && labelLayout === 'floating' && (
           <OView className="absolute -top-2 left-3 z-10 bg-background px-1">
             <OView className="flex-row items-center">
-              <OText className="text-xs font-medium text-gray-600">{label}</OText>
-              {required && <OText className="text-xs text-danger-600 ml-1">*</OText>}
+              <OText
+                className="text-xs font-medium text-gray-600"
+                style={effectiveLabelFont ? { fontFamily: effectiveLabelFont } : undefined}>
+                {label}
+              </OText>
+              {required && (
+                <OText
+                  className="text-xs text-danger-600 ml-1"
+                  style={effectiveLabelFont ? { fontFamily: effectiveLabelFont } : undefined}>
+                  *
+                </OText>
+              )}
             </OView>
           </OView>
         )}
         <OView className="relative">
+          {hasLeftIcon && (
+            <OView className="absolute left-3 top-1/2 z-10 -translate-y-1/2 justify-center">
+              <OIcon icon={LeftIcon} size="sm" type="muted" />
+            </OView>
+          )}
           <TextInput
             ref={ref}
-            className={`border rounded-lg px-3 ios:pt-2 py-3 text-base ${
-              readonly ? 'text-gray-500 bg-gray-50' : 'text-gray-900 bg-background'
-            } ${borderColor} ${shouldShowPasswordToggle ? 'pr-12' : ''} ${className || ''}`}
+            className={`rounded-xl px-3 ios:pt-2 py-3 text-base ${
+              readonly ? 'text-gray-500 bg-gray-50' : 'text-gray-900'
+            } ${hasLeftIcon ? 'pl-11' : ''} ${shouldShowPasswordToggle ? 'pr-12' : ''} ${className || ''}`}
             style={inputStyle}
             placeholder={placeholder}
             placeholderTextColor={placeholderColor}
@@ -176,7 +232,9 @@ export const OTextInput = forwardRef<TextInput, OTextInputProps>(
           {inputContent}
         </OView>
         {error && (
-          <OText className={`text-sm mt-1 ${isWarning ? 'text-warning-600' : 'text-danger-600'}`}>
+          <OText
+            className={`text-sm mt-1 ${isWarning ? 'text-warning-600' : 'text-danger-600'}`}
+            style={effectiveErrorFont ? { fontFamily: effectiveErrorFont } : undefined}>
             {error.message}
           </OText>
         )}

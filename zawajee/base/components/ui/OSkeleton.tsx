@@ -87,8 +87,8 @@ export function OSkeleton({
   };
 
   const skeletonStyle: ViewStyle = {
-    width,
-    height,
+    width: typeof width === 'number' ? width : typeof width === 'string' ? parseFloat(width) : 0,
+    height: typeof height === 'number' ? height : typeof height === 'string' ? parseFloat(height) : 0,
     backgroundColor: gray200Color,
     ...getVariantStyle(),
     ...style,

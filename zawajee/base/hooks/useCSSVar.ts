@@ -22,8 +22,8 @@ export function useCSSVar(
   const cssVarName = variableName.startsWith('--') ? variableName : `--${variableName}`;
 
   // On native, extract from themeVars object
-  if (themeVarsValues && themeVarsValues[cssVarName]) {
-    const value = themeVarsValues[cssVarName];
+  if (themeVarsValues && themeVarsValues[cssVarName as keyof typeof themeVarsValues]) {
+    const value = themeVarsValues[cssVarName as keyof typeof themeVarsValues];
     return value.includes('rgb') ? value : `rgb(${value})`;
   }
 
@@ -52,8 +52,8 @@ export function useCSSVars(variableNames: string[]): Record<string, string> {
   variableNames.forEach((varName) => {
     const cssVarName = varName.startsWith('--') ? varName : `--${varName}`;
 
-    if (themeVarsValues && themeVarsValues[cssVarName]) {
-      const value = themeVarsValues[cssVarName];
+    if (themeVarsValues && themeVarsValues[cssVarName as keyof typeof themeVarsValues]) {
+      const value = themeVarsValues[cssVarName as keyof typeof themeVarsValues];
       result[varName] = value.includes('rgb') ? value : `rgb(${value})`;
     } else {
       result[varName] = 'rgb(0, 0, 0)';

@@ -1,10 +1,14 @@
 import { OButton, OCard, OText, OView, ScreenLayout } from '@/base';
 import { useCSSVar } from '@/base/hooks';
+import { useLocalizedFonts } from '@/i18n/useLocalizedFonts';
 import { router } from 'expo-router';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 
 export default function HomeScreen() {
+  const { t } = useTranslation();
+  const f = useLocalizedFonts();
   const primaryColor = useCSSVar('--color-primary-600');
   const textColor = useCSSVar('--color-text');
 
@@ -12,97 +16,83 @@ export default function HomeScreen() {
     <ScreenLayout>
       <ScrollView showsVerticalScrollIndicator={false}>
         <OView className="py-6">
-          {/* Hero Section */}
           <OView className="mb-8">
             <OText
               className="text-4xl font-bold mb-4"
-              style={{ color: primaryColor }}>
-              Welcome! 👋
+              style={{ color: primaryColor, fontFamily: f.bold }}>
+              {t('home.welcome')}
             </OText>
-            <OText
-              className="text-lg mb-2"
-              style={{ color: textColor }}>
-              Base Starter Project
+            <OText className="text-lg mb-2" style={{ color: textColor, fontFamily: f.body }}>
+              {t('home.subtitle')}
             </OText>
-            <OText
-              className="text-base"
-              style={{ color: textColor }}>
-              A complete React Native + Expo starter with reusable components,
-              hooks, and utilities.
+            <OText className="text-base" style={{ color: textColor, fontFamily: f.body }}>
+              {t('home.description')}
             </OText>
           </OView>
 
-          {/* Features Cards */}
           <OView className="mb-6">
-            <OText
-              className="text-2xl font-bold mb-4"
-              style={{ color: textColor }}>
-              What's Included
+            <OText className="text-2xl font-bold mb-4" style={{ color: textColor, fontFamily: f.bold }}>
+              {t('home.whatsIncluded')}
             </OText>
 
             <OCard variant="elevated" className="mb-4">
-              <OText className="text-lg font-semibold mb-2">
-                🎨 50+ Reusable Components
+              <OText className="text-lg font-semibold mb-2" style={{ fontFamily: f.semibold }}>
+                {t('home.cardComponentsTitle')}
               </OText>
-              <OText className="text-sm text-gray-600 mb-3">
-                Pre-built UI components, form inputs, layouts, and feedback states
+              <OText className="text-sm text-gray-600 mb-3" style={{ fontFamily: f.body }}>
+                {t('home.cardComponentsBody')}
               </OText>
-              <OButton
-                variant="primary"
-                size="sm"
-                onPress={() => router.push('/components')}>
-                View Components
+              <OButton variant="primary" size="sm" onPress={() => router.push('/components')}>
+                {t('home.viewComponents')}
               </OButton>
             </OCard>
 
             <OCard variant="elevated" className="mb-4">
-              <OText className="text-lg font-semibold mb-2">
-                🎯 Custom Hooks
+              <OText className="text-lg font-semibold mb-2" style={{ fontFamily: f.semibold }}>
+                {t('home.cardHooksTitle')}
               </OText>
-              <OText className="text-sm text-gray-600">
-                7 custom hooks for theme, state management, and performance
-              </OText>
-            </OCard>
-
-            <OCard variant="elevated" className="mb-4">
-              <OText className="text-lg font-semibold mb-2">
-                🛠️ Utilities
-              </OText>
-              <OText className="text-sm text-gray-600">
-                30+ utility functions for formatting, validation, and storage
+              <OText className="text-sm text-gray-600" style={{ fontFamily: f.body }}>
+                {t('home.cardHooksBody')}
               </OText>
             </OCard>
 
             <OCard variant="elevated" className="mb-4">
-              <OText className="text-lg font-semibold mb-2">
-                🌓 Theme System
+              <OText className="text-lg font-semibold mb-2" style={{ fontFamily: f.semibold }}>
+                {t('home.cardUtilsTitle')}
               </OText>
-              <OText className="text-sm text-gray-600 mb-3">
-                Built-in dark mode with 50+ CSS variables
+              <OText className="text-sm text-gray-600" style={{ fontFamily: f.body }}>
+                {t('home.cardUtilsBody')}
               </OText>
-              <OButton
-                variant="secondary"
-                size="sm"
-                onPress={() => router.push('/theme')}>
-                Try Theme
+            </OCard>
+
+            <OCard variant="elevated" className="mb-4">
+              <OText className="text-lg font-semibold mb-2" style={{ fontFamily: f.semibold }}>
+                {t('home.cardThemeTitle')}
+              </OText>
+              <OText className="text-sm text-gray-600 mb-3" style={{ fontFamily: f.body }}>
+                {t('home.cardThemeBody')}
+              </OText>
+              <OButton variant="secondary" size="sm" onPress={() => router.push('/theme')}>
+                {t('home.tryTheme')}
               </OButton>
             </OCard>
           </OView>
 
-          {/* Quick Start */}
           <OCard variant="bordered" className="mb-4">
-            <OText className="text-xl font-bold mb-3">Quick Start</OText>
-            <OText className="text-sm text-gray-700 mb-2">
-              1. Explore the tabs above
+            <OText className="text-xl font-bold mb-3" style={{ fontFamily: f.bold }}>
+              {t('home.quickStart')}
             </OText>
-            <OText className="text-sm text-gray-700 mb-2">
-              2. Check out the component showcase
+            <OText className="text-sm text-gray-700 mb-2" style={{ fontFamily: f.body }}>
+              {t('home.quickStart1')}
             </OText>
-            <OText className="text-sm text-gray-700 mb-2">
-              3. Try the theme switcher
+            <OText className="text-sm text-gray-700 mb-2" style={{ fontFamily: f.body }}>
+              {t('home.quickStart2')}
             </OText>
-            <OText className="text-sm text-gray-700">
-              4. Read the documentation in /base/docs
+            <OText className="text-sm text-gray-700 mb-2" style={{ fontFamily: f.body }}>
+              {t('home.quickStart3')}
+            </OText>
+            <OText className="text-sm text-gray-700" style={{ fontFamily: f.body }}>
+              {t('home.quickStart4')}
             </OText>
           </OCard>
         </OView>
@@ -110,4 +100,3 @@ export default function HomeScreen() {
     </ScreenLayout>
   );
 }
-

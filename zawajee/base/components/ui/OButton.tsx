@@ -23,7 +23,7 @@ import { ActivityIndicator, TouchableOpacity, TouchableOpacityProps } from 'reac
 import { OText } from './OText';
 import { OView } from './OView';
 
-interface OButtonProps extends TouchableOpacityProps {
+interface OButtonProps extends Omit<TouchableOpacityProps, 'children'> {
   /** Button style variant */
   variant?: 'primary' | 'success' | 'warning' | 'danger' | 'secondary';
   /** Button size */

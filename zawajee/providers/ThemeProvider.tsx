@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'expo-status-bar';
 import { vars } from 'nativewind';
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 export type ThemeKey = 'light' | 'dark' | 'system';
 
@@ -56,6 +56,9 @@ const lightThemeVarsValues = {
   '--glass-background': 'rgba(255, 255, 255, 0.1)',
   '--glass-border': '1px solid rgba(255, 255, 255, 0.2)',
   '--color-star-color': '251 188 4',
+  '--color-brand-start': '227 62 79',
+  '--color-brand-end': '123 38 123',
+  '--color-brand-gold': '201 162 39',
 };
 
 const lightThemeVars = vars(lightThemeVarsValues);
@@ -74,7 +77,7 @@ const darkThemeVarsValues = {
   '--color-gray-50': '3 7 18',
   '--color-gray-100': '10 14 23',
   '--color-gray-200': '31 41 55',
-  '--color-gray-300': '55 65 81',
+  '--color-gray-300': '51 65 85',
   '--color-gray-400': '75 85 99',
   '--color-gray-500': '107 114 128',
   '--color-gray-600': '156 163 175',
@@ -96,10 +99,10 @@ const darkThemeVarsValues = {
   '--color-danger-600': '239 68 68',
   '--color-danger-800': '248 113 113',
   '--color-danger-900': '252 165 165',
-  '--color-background': '17 24 39',
-  '--color-surface': '31 41 55',
-  '--color-border': '55 65 81',
-  '--color-text': '249 250 251',
+  '--color-background': '15 23 42',
+  '--color-surface': '30 41 59',
+  '--color-border': '51 65 85',
+  '--color-text': '226 232 240',
   '--color-text-muted': '156 163 175',
   '--color-white': '255 255 255',
   '--color-black': '0 0 0',
@@ -110,6 +113,9 @@ const darkThemeVarsValues = {
   '--glass-background': 'rgba(0, 0, 0, 0.1)',
   '--glass-border': '1px solid rgba(255, 255, 255, 0.1)',
   '--color-star-color': '251 188 4',
+  '--color-brand-start': '239 90 106',
+  '--color-brand-end': '147 69 147',
+  '--color-brand-gold': '214 176 72',
 };
 
 const darkThemeVars = vars(darkThemeVarsValues);
@@ -153,6 +159,18 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
     loadTheme();
   }, []);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web') {
+      return;
+    }
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [isDark]);
 
   const setTheme = async (newTheme: ThemeKey) => {
     try {
